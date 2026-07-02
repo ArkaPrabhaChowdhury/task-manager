@@ -1,4 +1,7 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+const defaultApiUrl =
+  process.env.NODE_ENV === "production" ? "/api/proxy" : "http://localhost:8080/api";
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL || defaultApiUrl;
 
 export async function fetchAPI(endpoint: string, options: RequestInit = {}) {
   // We'll primarily use this for client-side fetching where the browser automatically sends the HttpOnly cookie.
